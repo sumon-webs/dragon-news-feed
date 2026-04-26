@@ -1,4 +1,9 @@
 
+export const metadata = {
+    title: "Dragon News Feed | Cereer",
+};
+
+
 const Cereerpage = () => {
     return (
         <div>

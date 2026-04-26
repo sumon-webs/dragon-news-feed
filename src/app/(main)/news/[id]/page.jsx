@@ -1,10 +1,9 @@
-import NewsCard from "@/components/news/NewsCard";
-import { getCatagory, getNewsById } from "@/lib/news";
-import Link from "next/link";
+import LeftSideBar from "@/components/news/LeftSideBar";
+import NewsList from "@/components/NewsList";
+import {  getNewsById } from "@/lib/news";
+import { Suspense } from "react";
 
 const NesByCategoty = async ({ params }) => {
-    const catagorys = await getCatagory()
-
 
     const { id } = await params;
 
@@ -14,16 +13,7 @@ const NesByCategoty = async ({ params }) => {
         <div >
             <div className=" container mx-auto grid grid-cols-12 gap-15">
                 <div className=" col-span-2">
-                    <h1 className=" font-bold text-2xl pb-7">Catagoy</h1>
-                    <div className=" space-y-2 ">
-                        {
-                            catagorys.map(category => {
-                                return (
-                                    <Link className="  block btn" href={`/news/${category.category_id}`} key={category.category_id}>{category.category_name}</Link>
-                                )
-                            })
-                        }
-                    </div>
+                    <LeftSideBar id={id}/>
                 </div>
 
                 <div className=" col-span-8 ">
@@ -38,11 +28,16 @@ const NesByCategoty = async ({ params }) => {
                                     Please check back later
                                 </p>
                             </div>
-                            : <div className=" space-y-8">
-                                {
-                                    newses.map(news => <NewsCard key={news._id} news={news} />)
-                                }
-                            </div>
+                            : <Suspense fallback={
+                                <div className="flex justify-center items-center h-40">
+                                    <p className="text-gray-400">Loading news...</p>
+                                </div>
+                            }><div className=" space-y-8">
+                                    {
+                                        <NewsList newses={newses}/>
+                                    }
+                                </div>
+                            </Suspense>
                     }
 
                 </div>

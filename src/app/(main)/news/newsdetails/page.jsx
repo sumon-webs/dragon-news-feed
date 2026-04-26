@@ -1,4 +1,7 @@
-import React from 'react';
+export const metadata = {
+    title: "Dragon News Feed | All News",
+};
+
 
 const page = () => {
     return (
